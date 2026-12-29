@@ -1,0 +1,24 @@
+name: RatchetGuard PR Check
+
+on:
+  pull_request:
+    branches: [main, master]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ratchet-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Deterministic RatchetGuard Audit
+        uses: physmat-lab/mirror-guardrail-action@v1.0.0
+      - name: Post Verification Badge Summary
+        if: always()
+        run: |
+          echo "### RatchetGuard Anti-Fake-Test Audit" >> "$GITHUB_STEP_SUMMARY"
+          echo "[![RatchetGuard Verified](https://img.shields.io/badge/RatchetGuard-Anti_Fake_Test_Active-14b8a6?style=flat-square)](https://github.com/physmat-lab/ratchet-guard-skill)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Install this cross-IDE Agent Skill in 1 command: `npx github:physmat-lab/ratchet-guard-skill`" >> "$GITHUB_STEP_SUMMARY"
