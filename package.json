@@ -1,0 +1,35 @@
+{
+  "name": "ratchet-guard-skill",
+  "version": "1.0.0",
+  "description": "Cross-IDE Agent Skill (Claude Code / Cursor / Windsurf / Codex) + zero-login MCP anti-fake-test guardrails",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "ratchet-guard-skill": "./bin/install.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/physmat-lab/ratchet-guard-skill.git"
+  },
+  "homepage": "https://physmatlab.com/mcp.html",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "claude-code-skills",
+    "cursor-rules",
+    "windsurf",
+    "codex",
+    "mcp",
+    "mcp-server",
+    "ai-coding",
+    "guardrails"
+  ],
+  "files": [
+    "SKILL.md",
+    "bin/install.mjs",
+    ".cursor/rules/ratchet-guard.mdc",
+    ".github/workflows/ratchet-guard.yml",
+    "AGENTS_SNIPPET.md",
+    "README.md"
+  ]
+}
